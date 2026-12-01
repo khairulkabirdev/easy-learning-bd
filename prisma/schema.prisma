@@ -109,6 +109,7 @@ model AuditLog {
 model Class {
   blockKindsJson String? // null inherits; [] explicitly disables all new blocks
   modelCategoryIdsJson String? // null inherits model-paper categories; [] disables them
+  practiceBlockKindsJson String? // independent practice assignments; null inherits, [] disables
   id             String        @id @default(cuid())
   name           String
   slug           String        @unique
@@ -141,6 +142,7 @@ model Class {
 model Subject {
   blockKindsJson String? // null inherits; [] explicitly disables all new blocks
   modelCategoryIdsJson String? // null inherits model-paper categories; [] disables them
+  practiceBlockKindsJson String? // independent practice assignments; null inherits, [] disables
   id             String        @id @default(cuid())
   classId        String
   name           String

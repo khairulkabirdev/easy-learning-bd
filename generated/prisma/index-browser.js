@@ -187,6 +187,7 @@ exports.Prisma.AuditLogScalarFieldEnum = {
 exports.Prisma.ClassScalarFieldEnum = {
   blockKindsJson: 'blockKindsJson',
   modelCategoryIdsJson: 'modelCategoryIdsJson',
+  practiceBlockKindsJson: 'practiceBlockKindsJson',
   id: 'id',
   name: 'name',
   slug: 'slug',
@@ -209,6 +210,7 @@ exports.Prisma.ClassScalarFieldEnum = {
 exports.Prisma.SubjectScalarFieldEnum = {
   blockKindsJson: 'blockKindsJson',
   modelCategoryIdsJson: 'modelCategoryIdsJson',
+  practiceBlockKindsJson: 'practiceBlockKindsJson',
   id: 'id',
   classId: 'classId',
   name: 'name',

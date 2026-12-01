@@ -8,10 +8,10 @@ import { getModelQuestionCategoryGroups, getModelQuestionCreationKinds, parseMod
 export async function getAssignedBlockKinds(organizationId: string, classId: string, subjectId: string) {
   const subject = await prisma.subject.findFirst({
     where: { id: subjectId, classId, organizationId, class: { organizationId } },
-    select: { blockKindsJson: true, class: { select: { blockKindsJson: true } } },
+    select: { practiceBlockKindsJson: true, class: { select: { practiceBlockKindsJson: true } } },
   });
   if (!subject) throw new Error("Subject not found for this class.");
-  return resolveBlockAssignment(parseBlockAssignment(subject.class.blockKindsJson), parseBlockAssignment(subject.blockKindsJson));
+  return resolveBlockAssignment(parseBlockAssignment(subject.class.practiceBlockKindsJson), parseBlockAssignment(subject.practiceBlockKindsJson));
 }
 
 export async function assertBlockAssigned(organizationId: string, classId: string, subjectId: string, kind: BlockAssignmentKind) {

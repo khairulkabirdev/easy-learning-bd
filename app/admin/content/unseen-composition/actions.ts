@@ -1,11 +1,12 @@
 "use server";
 
-import { assertBlockAssigned } from "@/lib/admin/block-assignments";
+import { assertBlockAssigned, getAssignedBlockKinds } from "@/lib/admin/block-assignments";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { getAllowedUnseenPracticeKinds } from "@/app/admin/content/content-types";
 import { isEnglishFirstPaperSubject } from "@/app/admin/content/navigation-helpers";
-import { createDefaultUnseenCompositionDocument } from "@/app/admin/content/unseen-composition/types";
+import { createDefaultUnseenCompositionDocument, UNSEEN_COMPOSITION_BLOCK_KINDS } from "@/app/admin/content/unseen-composition/types";
 import { requireAdmin, assertTrustedMutationOrigin } from "@/lib/app-auth";
 import { logAudit } from "@/lib/auditLogger";
 import { prisma } from "@/lib/db";
@@ -25,7 +26,7 @@ const saveSchema = z.object({
 async function getOwnedRecord(id: string, organizationId: string) {
   const record = await prisma.unseenComposition.findFirst({
     where: { id, organizationId },
-    select: { id: true, classId: true, subjectId: true, title: true },
+    select: { id: true, classId: true, subjectId: true, title: true, documentJson: true },
   });
   if (!record) throw new Error("Unseen Composition not found.");
   return record;
@@ -96,6 +97,26 @@ export async function saveUnseenComposition(input: unknown) {
   const blockRecords = (document.blocks as unknown[]).filter(
     (block): block is Record<string, unknown> => Boolean(block) && typeof block === "object",
   );
+  // Only new nested blocks are subject to current Practice assignments.
+  // Keep saved exercises editable even if their category is later disabled.
+  const allowed = getAllowedUnseenPracticeKinds(await getAssignedBlockKinds(user.organizationId, owned.classId, owned.subjectId));
+  let oldBlocks: unknown[] = [];
+  try {
+    const previous = JSON.parse(owned.documentJson);
+    if (Array.isArray(previous.blocks)) oldBlocks = previous.blocks;
+  } catch { /* invalid previous document cannot authorize a new block */ }
+  const existing = new Map(oldBlocks.flatMap(block => {
+    if (block && typeof block === "object" && "id" in block && "kind" in block && typeof block.id === "string") return [[block.id, block.kind] as const];
+    return [];
+  }));
+  const seenIds = new Set<string>();
+  for (const block of blockRecords) {
+    if (typeof block.id !== "string" || !block.id || seenIds.has(block.id)) throw new Error("Invalid or duplicate unseen block ID.");
+    seenIds.add(block.id);
+    const kind = UNSEEN_COMPOSITION_BLOCK_KINDS.find(value => value === block.kind);
+    if (!kind) throw new Error("Invalid Unseen Composition block type.");
+    if (existing.get(block.id) !== kind && !allowed.includes(kind)) throw new Error("This practice block is not assigned in Block Manager → Practice.");
+  }
   const boardIds = Array.from(
     new Set(
       blockRecords

@@ -1,3 +1,5 @@
+import { getAssignedBlockKinds } from "@/lib/admin/block-assignments";
+import { getAllowedUnseenPracticeKinds } from "@/app/admin/content/content-types";
 import { notFound } from "next/navigation";
 
 import { isEnglishFirstPaperSubject } from "@/app/admin/content/navigation-helpers";
@@ -31,8 +33,10 @@ export default async function UnseenCompositionEditorPage({
 
   if (!record || !isEnglishFirstPaperSubject(record.subject)) notFound();
 
+  const assignedKinds = getAllowedUnseenPracticeKinds(await getAssignedBlockKinds(user.organizationId, classId, subjectId));
   return (
     <UnseenCompositionEditorClient
+      assignedKinds={assignedKinds}
       record={{ id: record.id, title: record.title, documentJson: record.documentJson }}
       classItem={record.class}
       subject={{ id: record.subject.id, name: record.subject.name }}

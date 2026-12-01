@@ -14,7 +14,7 @@ export default async function ModelQuestionSubjectsPage({ params }: { params: Pr
     select: { id: true, name: true, subjects: { orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, name: true, description: true } } },
   });
   if (!classItem) notFound();
-  const totals = await prisma.modelQuestionImport.groupBy({
+  const totals = await prisma.modelQuestionSet.groupBy({
     by: ["subjectId"],
     where: { organizationId: user.organizationId, classId },
     _count: { _all: true },
@@ -37,7 +37,7 @@ export default async function ModelQuestionSubjectsPage({ params }: { params: Pr
                 <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpenCheck className="size-5" /></div>
                 <div className="min-w-0"><div className="font-semibold">{subject.name}</div><p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{subject.description || "Board and year wise model questions"}</p></div>
               </div>
-              <div className="mt-4 flex items-center justify-between"><Badge variant="secondary">{bySubject.get(subject.id) ?? 0} files</Badge><ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" /></div>
+              <div className="mt-4 flex items-center justify-between gap-2"><Badge variant="secondary">{bySubject.get(subject.id) ?? 0} {(bySubject.get(subject.id) ?? 0) === 1 ? "model question" : "model questions"}</Badge><ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" /></div>
             </Link>
           ))}
         </div>

@@ -741,11 +741,32 @@ async function ensureModelQuestionImportTable() {
   await prisma.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS "ModelQuestionImport_organizationId_classId_subjectId_boardId_academicYearId_idx" ON "ModelQuestionImport"("organizationId", "classId", "subjectId", "boardId", "academicYearId")');
 }
 
+// Copy the previous shared assignment once, atomically with the new column.
+// Old unseen documents allowed their nested exercise types without separate checks.
+async function ensurePracticeAssignments(table) {
+  await prisma.$transaction(async tx => {
+    const columns = await tx.$queryRawUnsafe(`PRAGMA table_info("${table}")`);
+    if (columns.some(column => column.name === "practiceBlockKindsJson")) return;
+    await tx.$executeRawUnsafe(`ALTER TABLE "${table}" ADD COLUMN "practiceBlockKindsJson" TEXT`);
+    const records = await tx.$queryRawUnsafe(`SELECT id, blockKindsJson FROM "${table}" WHERE blockKindsJson IS NOT NULL`);
+    for (const row of records) {
+      let value = row.blockKindsJson;
+      try {
+        const kinds = JSON.parse(value);
+        if (Array.isArray(kinds) && kinds.includes("unseen-composition")) value = JSON.stringify([...new Set([...kinds, "writing-summary", "information-transfer", "true-false"])]);
+      } catch { /* preserve malformed legacy policy; parser fails closed */ }
+      await tx.$executeRawUnsafe(`UPDATE "${table}" SET "practiceBlockKindsJson" = ? WHERE id = ?`, value, row.id);
+    }
+  });
+}
+
 async function main() {
   await ensureColumn("Class", "blockKindsJson", "TEXT");
   await ensureColumn("Subject", "blockKindsJson", "TEXT");
   await ensureColumn("Class", "modelCategoryIdsJson", "TEXT");
   await ensureColumn("Subject", "modelCategoryIdsJson", "TEXT");
+  await ensurePracticeAssignments("Class");
+  await ensurePracticeAssignments("Subject");
   await ensureContentPathIndex();
   await ensureBoardAndYearTables();
   await ensureEnglishFirstPaperSectionTables();

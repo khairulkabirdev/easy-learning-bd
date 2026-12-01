@@ -11,8 +11,8 @@ export default async function Page({ params }: { params: Promise<{ section: stri
   const user = await requireAdmin();
   const classes = await prisma.class.findMany({ where: { organizationId: user.organizationId },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    select: { id: true, name: true, code: true, slug: true, blockKindsJson: true, modelCategoryIdsJson: true,
+    select: { id: true, name: true, code: true, slug: true, blockKindsJson: true, modelCategoryIdsJson: true, practiceBlockKindsJson: true,
       subjects: { where: { organizationId: user.organizationId }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-        select: { id: true, name: true, code: true, slug: true, blockKindsJson: true, modelCategoryIdsJson: true } } } });
-  return <BlockAssignmentManager key={section} section={section} classes={classes.map(({ blockKindsJson, modelCategoryIdsJson, subjects, ...item }) => ({ ...item, kinds: parseBlockAssignment(blockKindsJson), categories: parseModelCategories(modelCategoryIdsJson), subjects: subjects.map(({ blockKindsJson, modelCategoryIdsJson, ...subject }) => ({ ...subject, kinds: parseBlockAssignment(blockKindsJson), categories: parseModelCategories(modelCategoryIdsJson) })) }))} />;
+        select: { id: true, name: true, code: true, slug: true, blockKindsJson: true, modelCategoryIdsJson: true, practiceBlockKindsJson: true } } } });
+  return <BlockAssignmentManager key={section} section={section} classes={classes.map(({ blockKindsJson, modelCategoryIdsJson, practiceBlockKindsJson, subjects, ...item }) => ({ ...item, kinds: parseBlockAssignment(blockKindsJson), practiceKinds: parseBlockAssignment(practiceBlockKindsJson), categories: parseModelCategories(modelCategoryIdsJson), subjects: subjects.map(({ blockKindsJson, modelCategoryIdsJson, practiceBlockKindsJson, ...subject }) => ({ ...subject, kinds: parseBlockAssignment(blockKindsJson), practiceKinds: parseBlockAssignment(practiceBlockKindsJson), categories: parseModelCategories(modelCategoryIdsJson) })) }))} />;
 }

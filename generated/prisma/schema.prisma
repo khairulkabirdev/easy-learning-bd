@@ -106,25 +106,26 @@ model AuditLog {
 }
 
 model Class {
-  blockKindsJson       String? // null inherits; [] explicitly disables all new blocks
-  modelCategoryIdsJson String? // null inherits model-paper categories; [] disables them
-  id                   String        @id @default(cuid())
-  name                 String
-  slug                 String        @unique
-  code                 String        @default("")
-  description          String        @default("")
-  status               PublishStatus @default(published)
-  sortOrder            Int           @default(0)
-  iconType             String        @default("none")
-  iconLibrary          String        @default("")
-  iconName             String        @default("")
-  iconColor            String        @default("")
-  imagePath            String        @default("")
-  organizationId       String
-  createdBy            String
-  updatedBy            String
-  createdAt            DateTime      @default(now())
-  updatedAt            DateTime      @updatedAt
+  blockKindsJson         String? // null inherits; [] explicitly disables all new blocks
+  modelCategoryIdsJson   String? // null inherits model-paper categories; [] disables them
+  practiceBlockKindsJson String? // independent practice assignments; null inherits, [] disables
+  id                     String        @id @default(cuid())
+  name                   String
+  slug                   String        @unique
+  code                   String        @default("")
+  description            String        @default("")
+  status                 PublishStatus @default(published)
+  sortOrder              Int           @default(0)
+  iconType               String        @default("none")
+  iconLibrary            String        @default("")
+  iconName               String        @default("")
+  iconColor              String        @default("")
+  imagePath              String        @default("")
+  organizationId         String
+  createdBy              String
+  updatedBy              String
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
 
   subjects             Subject[]
   units                Unit[]
@@ -138,26 +139,27 @@ model Class {
 }
 
 model Subject {
-  blockKindsJson       String? // null inherits; [] explicitly disables all new blocks
-  modelCategoryIdsJson String? // null inherits model-paper categories; [] disables them
-  id                   String        @id @default(cuid())
-  classId              String
-  name                 String
-  slug                 String        @unique
-  code                 String        @default("")
-  description          String        @default("")
-  status               PublishStatus @default(published)
-  sortOrder            Int           @default(0)
-  iconType             String        @default("none")
-  iconLibrary          String        @default("")
-  iconName             String        @default("")
-  iconColor            String        @default("")
-  imagePath            String        @default("")
-  organizationId       String
-  createdBy            String
-  updatedBy            String
-  createdAt            DateTime      @default(now())
-  updatedAt            DateTime      @updatedAt
+  blockKindsJson         String? // null inherits; [] explicitly disables all new blocks
+  modelCategoryIdsJson   String? // null inherits model-paper categories; [] disables them
+  practiceBlockKindsJson String? // independent practice assignments; null inherits, [] disables
+  id                     String        @id @default(cuid())
+  classId                String
+  name                   String
+  slug                   String        @unique
+  code                   String        @default("")
+  description            String        @default("")
+  status                 PublishStatus @default(published)
+  sortOrder              Int           @default(0)
+  iconType               String        @default("none")
+  iconLibrary            String        @default("")
+  iconName               String        @default("")
+  iconColor              String        @default("")
+  imagePath              String        @default("")
+  organizationId         String
+  createdBy              String
+  updatedBy              String
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
 
   class                Class                 @relation(fields: [classId], references: [id], onDelete: Cascade)
   units                Unit[]

@@ -13,7 +13,7 @@ export default async function ModelQuestionClassesPage() {
       select: { id: true, name: true, description: true, _count: { select: { subjects: true } } },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     }),
-    prisma.modelQuestionImport.groupBy({
+    prisma.modelQuestionSet.groupBy({
       by: ["classId"],
       where: { organizationId: user.organizationId },
       _count: { _all: true },
@@ -26,7 +26,7 @@ export default async function ModelQuestionClassesPage() {
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-primary"><FileUp className="size-5" /><span className="text-xs font-semibold uppercase tracking-wider">Question Bank</span></div>
         <h2 className="text-2xl font-semibold tracking-tight">Model Question Import</h2>
-        <p className="text-sm text-muted-foreground">Choose a class to organize model-question files by subject, board and academic year.</p>
+        <p className="text-sm text-muted-foreground">Choose a class to organize model questions by subject, board and academic year.</p>
       </div>
       {classes.length ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -41,7 +41,7 @@ export default async function ModelQuestionClassesPage() {
                 </div>
               </div>
               <div className="mt-5 flex items-center justify-between gap-2">
-                <div className="flex gap-1.5"><Badge variant="secondary">{entry._count.subjects} subjects</Badge><Badge variant="outline">{countByClass.get(entry.id) ?? 0} files</Badge></div>
+                <div className="flex flex-wrap gap-1.5"><Badge variant="secondary">{entry._count.subjects} subjects</Badge><Badge variant="outline">{countByClass.get(entry.id) ?? 0} {(countByClass.get(entry.id) ?? 0) === 1 ? "model question" : "model questions"}</Badge></div>
                 <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
               </div>
             </Link>

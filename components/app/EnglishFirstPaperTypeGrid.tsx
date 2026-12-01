@@ -1,4 +1,4 @@
-import { firstPaperSectionAssignmentKinds, type BlockAssignmentKind } from "@/app/admin/content/content-types";
+import { FIRST_PAPER_PRACTICE_SECTIONS, firstPaperSectionAssignmentKinds, type BlockAssignmentKind } from "@/app/admin/content/content-types";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,44 +10,8 @@ import {
   Shuffle,
 } from "lucide-react";
 
-const TYPES = [
-  {
-    title: "Seen Composition",
-    description: "Curriculum-based seen passages and exercises.",
-    slug: "seen-composition",
-    icon: BookOpenCheck,
-  },
-  {
-    title: "Unseen Composition",
-    description: "Create standalone unseen passages by title.",
-    slug: "unseen-composition",
-    icon: ScanText,
-  },
-  {
-    title: "Matching Sentences",
-    description: "Sentence matching practice section.",
-    slug: "matching-sentences",
-    icon: ListChecks,
-  },
-  {
-    title: "Rearrange Sentence",
-    description: "Rearrange and ordering practice section.",
-    slug: "rearrange-sentence",
-    icon: Shuffle,
-  },
-  {
-    title: "Question from Poems",
-    description: "Poem-based question practice.",
-    slug: "question-from-poems",
-    icon: Quote,
-  },
-  {
-    title: "Question from Story",
-    description: "Story-based question practice.",
-    slug: "question-from-story",
-    icon: FileQuestion,
-  },
-] as const;
+const ICONS = { "seen-composition": BookOpenCheck, "unseen-composition": ScanText, "matching-sentences": ListChecks, "rearrange-sentence": Shuffle, "question-from-poems": Quote, "question-from-story": FileQuestion };
+const TYPES = FIRST_PAPER_PRACTICE_SECTIONS.map(section => ({ ...section, icon: ICONS[section.slug] }));
 
 export function EnglishFirstPaperTypeGrid({
   classId,

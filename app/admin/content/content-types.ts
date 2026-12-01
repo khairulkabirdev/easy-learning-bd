@@ -1,3 +1,7 @@
+import { isEnglishFirstPaperSubject, isEnglishSecondPaperSubject } from "./navigation-helpers";
+import { ENGLISH_SECOND_PAPER_KINDS, ENGLISH_SECOND_PAPER_META } from "./english-second-paper-blocks/types";
+import { UNSEEN_COMPOSITION_BLOCK_KINDS, type UnseenCompositionBlockKind } from "./unseen-composition/types";
+
 export type ClassOption = {
   id: string;
   name: string;
@@ -533,4 +537,61 @@ export function firstPaperSectionAssignmentKinds(slug: string): readonly BlockAs
 export function secondPaperSectionAssignmentKind(slug: string): BlockAssignmentKind | null {
   if (slug === "gap-filling") return "gap-fill-second-paper";
   return isBlockAssignmentKind(slug) ? slug : null;
+}
+
+
+// Practice follows the actual /admin/content route structure, not exam layouts.
+// The standalone unseen document's passage is represented by its parent kind.
+export const FIRST_PAPER_PRACTICE_SECTIONS = [
+  { slug: "seen-composition", title: "Seen Composition", description: "Curriculum-based seen passages and exercises." },
+  { slug: "unseen-composition", title: "Unseen Composition", description: "Create standalone unseen passages by title." },
+  { slug: "matching-sentences", title: "Matching Sentences", description: "Sentence matching practice section." },
+  { slug: "rearrange-sentence", title: "Rearrange Sentence", description: "Rearrange and ordering practice section." },
+  { slug: "question-from-poems", title: "Question from Poems", description: "Poem-based question practice." },
+  { slug: "question-from-story", title: "Question from Story", description: "Story-based question practice." },
+] as const;
+
+export const SECOND_PAPER_PRACTICE_SECTIONS = ENGLISH_SECOND_PAPER_KINDS.map(slug => ({ slug, ...ENGLISH_SECOND_PAPER_META[slug] }));
+
+export function unseenPracticeAssignmentKind(kind: UnseenCompositionBlockKind): BlockAssignmentKind {
+  return kind === "unseen-passage" ? "unseen-composition" : kind;
+}
+export function getAllowedUnseenPracticeKinds(assigned: readonly BlockAssignmentKind[] | null): UnseenCompositionBlockKind[] {
+  if (assigned !== null && !assigned.includes("unseen-composition")) return [];
+  return UNSEEN_COMPOSITION_BLOCK_KINDS.filter(kind => assigned === null || assigned.includes(unseenPracticeAssignmentKind(kind)));
+}
+
+type PracticeSubject = Parameters<typeof isEnglishFirstPaperSubject>[0];
+export type PracticeAssignmentGroup = {
+  id: string; title: string; description: string; slug?: string;
+  items: readonly { kind: BlockAssignmentKind; title: string; slug?: string }[];
+};
+const practiceItem = (kind: BlockAssignmentKind, title?: string, slug?: string) => ({ kind, title: title ?? BLOCK_CATALOG.find(item => item.kind === kind)?.title ?? kind, slug });
+
+const readingPracticeGroups: PracticeAssignmentGroup[] = FIRST_PAPER_PRACTICE_SECTIONS.map(section => ({
+  id: section.slug, title: section.title, slug: section.slug,
+  description: section.slug === "seen-composition" ? "Unit → Lesson → optional Topic → content editor." : section.description,
+  items: section.slug === "unseen-composition"
+    ? UNSEEN_COMPOSITION_BLOCK_KINDS.map(kind => practiceItem(unseenPracticeAssignmentKind(kind), kind === "unseen-passage" ? "Unseen Passage & record creation" : undefined))
+    : firstPaperSectionAssignmentKinds(section.slug).map(kind => practiceItem(kind, kind === "seen-passage-one" ? "Passage 1" : undefined)),
+}));
+const grammarPracticeGroup: PracticeAssignmentGroup = {
+  id: "grammar", title: "Grammar", description: "Each question type opens its own practice list and editor.",
+  items: SECOND_PAPER_PRACTICE_SECTIONS.flatMap(section => {
+    const kind = secondPaperSectionAssignmentKind(section.slug);
+    return kind ? [practiceItem(kind, section.title, section.slug)] : [];
+  }),
+};
+function generalPracticeGroups(exclude: readonly BlockAssignmentKind[] = []): PracticeAssignmentGroup[] {
+  return (["General", "Reading", "Grammar"] as const).flatMap(group => {
+    const items = BLOCK_CATALOG.filter(item => item.group === group && item.kind !== "unseen-composition" && item.kind !== "parts-of-speech" && !exclude.includes(item.kind)).map(item => practiceItem(item.kind));
+    return items.length ? [{ id: `curriculum-${group.toLowerCase()}`, title: `${group} curriculum content`, description: "Unit → Lesson → optional Topic → content editor.", items }] : [];
+  });
+}
+export function getPracticeCategoryGroups(subject?: PracticeSubject): PracticeAssignmentGroup[] {
+  if (subject && isEnglishFirstPaperSubject(subject)) return readingPracticeGroups;
+  if (subject && isEnglishSecondPaperSubject(subject)) return [grammarPracticeGroup];
+  if (subject) return generalPracticeGroups();
+  const groups = [...readingPracticeGroups, grammarPracticeGroup];
+  return [...groups, ...generalPracticeGroups(groups.flatMap(group => group.items.map(item => item.kind)))];
 }

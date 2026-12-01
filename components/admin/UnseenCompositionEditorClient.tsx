@@ -93,6 +93,7 @@ type Props = {
     title: string;
     documentJson: string;
   };
+  assignedKinds?: UnseenCompositionBlockKind[];
   classItem: { id: string; name: string };
   subject: { id: string; name: string };
 };
@@ -187,7 +188,8 @@ function removeFillBlankMarkerAt(value: string, targetIndex: number) {
   return root.innerHTML;
 }
 
-export function UnseenCompositionEditorClient({ record, classItem, subject }: Props) {
+export function UnseenCompositionEditorClient({ record, classItem, subject, assignedKinds }: Props) {
+  const availableBlocks = BLOCK_META.filter(item => assignedKinds === undefined || assignedKinds.includes(item.kind));
   const [title, setTitle] = useState(record.title);
   const [document, setDocument] = useState<UnseenCompositionDocument>(() =>
     parseUnseenCompositionDocument(record.documentJson),
@@ -369,6 +371,7 @@ export function UnseenCompositionEditorClient({ record, classItem, subject }: Pr
   }
 
   function addBlock(kind: UnseenCompositionBlockKind) {
+    if (!availableBlocks.some(item => item.kind === kind)) { setError("This block is not assigned in Block Manager → Practice."); return; }
     const previousDocument = documentRef.current;
     const blocks = reindexBlocks(previousDocument.blocks);
     const nextDocument: UnseenCompositionDocument = {
@@ -484,7 +487,7 @@ export function UnseenCompositionEditorClient({ record, classItem, subject }: Pr
             {classItem.name} / {subject.name} / {title || "Untitled Unseen Composition"}
           </CardDescription>
           <CardDescription>
-            Only Unseen Composition block types are available here. Add, move, delete, and field edits are saved automatically.
+            Only assigned Unseen Composition block types can be added. Existing blocks remain editable. Changes are saved automatically.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -499,8 +502,9 @@ export function UnseenCompositionEditorClient({ record, classItem, subject }: Pr
         </CardContent>
       </Card>
 
+      {!availableBlocks.length ? <p className="text-sm text-muted-foreground">New blocks are disabled in Block Manager → Practice. Existing blocks remain editable.</p> : null}
       <div className="flex justify-end">
-        <Button type="button" onClick={() => setIsChooserOpen(true)} disabled={isSaving}>
+        <Button type="button" onClick={() => setIsChooserOpen(true)} disabled={isSaving || !availableBlocks.length}>
           <Plus className="mr-2 h-4 w-4" />
           Add block
         </Button>
@@ -518,7 +522,7 @@ export function UnseenCompositionEditorClient({ record, classItem, subject }: Pr
                 Add only the blocks you need for this Unseen Composition.
               </div>
             </div>
-            <Button type="button" onClick={() => setIsChooserOpen(true)}>
+            <Button type="button" onClick={() => setIsChooserOpen(true)} disabled={isSaving || !availableBlocks.length}>
               <Plus className="mr-2 h-4 w-4" /> Add block
             </Button>
           </CardContent>
@@ -670,7 +674,7 @@ export function UnseenCompositionEditorClient({ record, classItem, subject }: Pr
       >
         <ScrollArea className="max-h-[70vh] pr-4">
           <div className="grid gap-4 md:grid-cols-2">
-            {BLOCK_META.map((item) => (
+            {availableBlocks.map((item) => (
               <Card key={item.kind} className="shadow-none">
                 <CardHeader>
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border bg-muted">

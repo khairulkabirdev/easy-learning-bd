@@ -12094,6 +12094,7 @@ export namespace Prisma {
   export type ClassMinAggregateOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string | null
     name: string | null
     slug: string | null
@@ -12116,6 +12117,7 @@ export namespace Prisma {
   export type ClassMaxAggregateOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string | null
     name: string | null
     slug: string | null
@@ -12138,6 +12140,7 @@ export namespace Prisma {
   export type ClassCountAggregateOutputType = {
     blockKindsJson: number
     modelCategoryIdsJson: number
+    practiceBlockKindsJson: number
     id: number
     name: number
     slug: number
@@ -12170,6 +12173,7 @@ export namespace Prisma {
   export type ClassMinAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     name?: true
     slug?: true
@@ -12192,6 +12196,7 @@ export namespace Prisma {
   export type ClassMaxAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     name?: true
     slug?: true
@@ -12214,6 +12219,7 @@ export namespace Prisma {
   export type ClassCountAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     name?: true
     slug?: true
@@ -12323,6 +12329,7 @@ export namespace Prisma {
   export type ClassGroupByOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string
     name: string
     slug: string
@@ -12364,6 +12371,7 @@ export namespace Prisma {
   export type ClassSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     name?: boolean
     slug?: boolean
@@ -12394,6 +12402,7 @@ export namespace Prisma {
   export type ClassSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     name?: boolean
     slug?: boolean
@@ -12416,6 +12425,7 @@ export namespace Prisma {
   export type ClassSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     name?: boolean
     slug?: boolean
@@ -12438,6 +12448,7 @@ export namespace Prisma {
   export type ClassSelectScalar = {
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     name?: boolean
     slug?: boolean
@@ -12457,7 +12468,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ClassOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"blockKindsJson" | "modelCategoryIdsJson" | "id" | "name" | "slug" | "code" | "description" | "status" | "sortOrder" | "iconType" | "iconLibrary" | "iconName" | "iconColor" | "imagePath" | "organizationId" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["class"]>
+  export type ClassOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"blockKindsJson" | "modelCategoryIdsJson" | "practiceBlockKindsJson" | "id" | "name" | "slug" | "code" | "description" | "status" | "sortOrder" | "iconType" | "iconLibrary" | "iconName" | "iconColor" | "imagePath" | "organizationId" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["class"]>
   export type ClassInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     subjects?: boolean | Class$subjectsArgs<ExtArgs>
     units?: boolean | Class$unitsArgs<ExtArgs>
@@ -12485,6 +12496,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       blockKindsJson: string | null
       modelCategoryIdsJson: string | null
+      practiceBlockKindsJson: string | null
       id: string
       name: string
       slug: string
@@ -12934,6 +12946,7 @@ export namespace Prisma {
   interface ClassFieldRefs {
     readonly blockKindsJson: FieldRef<"Class", 'String'>
     readonly modelCategoryIdsJson: FieldRef<"Class", 'String'>
+    readonly practiceBlockKindsJson: FieldRef<"Class", 'String'>
     readonly id: FieldRef<"Class", 'String'>
     readonly name: FieldRef<"Class", 'String'>
     readonly slug: FieldRef<"Class", 'String'>
@@ -13546,6 +13559,7 @@ export namespace Prisma {
   export type SubjectMinAggregateOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string | null
     classId: string | null
     name: string | null
@@ -13569,6 +13583,7 @@ export namespace Prisma {
   export type SubjectMaxAggregateOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string | null
     classId: string | null
     name: string | null
@@ -13592,6 +13607,7 @@ export namespace Prisma {
   export type SubjectCountAggregateOutputType = {
     blockKindsJson: number
     modelCategoryIdsJson: number
+    practiceBlockKindsJson: number
     id: number
     classId: number
     name: number
@@ -13625,6 +13641,7 @@ export namespace Prisma {
   export type SubjectMinAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     classId?: true
     name?: true
@@ -13648,6 +13665,7 @@ export namespace Prisma {
   export type SubjectMaxAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     classId?: true
     name?: true
@@ -13671,6 +13689,7 @@ export namespace Prisma {
   export type SubjectCountAggregateInputType = {
     blockKindsJson?: true
     modelCategoryIdsJson?: true
+    practiceBlockKindsJson?: true
     id?: true
     classId?: true
     name?: true
@@ -13781,6 +13800,7 @@ export namespace Prisma {
   export type SubjectGroupByOutputType = {
     blockKindsJson: string | null
     modelCategoryIdsJson: string | null
+    practiceBlockKindsJson: string | null
     id: string
     classId: string
     name: string
@@ -13823,6 +13843,7 @@ export namespace Prisma {
   export type SubjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     classId?: boolean
     name?: boolean
@@ -13853,6 +13874,7 @@ export namespace Prisma {
   export type SubjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     classId?: boolean
     name?: boolean
@@ -13877,6 +13899,7 @@ export namespace Prisma {
   export type SubjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     classId?: boolean
     name?: boolean
@@ -13901,6 +13924,7 @@ export namespace Prisma {
   export type SubjectSelectScalar = {
     blockKindsJson?: boolean
     modelCategoryIdsJson?: boolean
+    practiceBlockKindsJson?: boolean
     id?: boolean
     classId?: boolean
     name?: boolean
@@ -13921,7 +13945,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type SubjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"blockKindsJson" | "modelCategoryIdsJson" | "id" | "classId" | "name" | "slug" | "code" | "description" | "status" | "sortOrder" | "iconType" | "iconLibrary" | "iconName" | "iconColor" | "imagePath" | "organizationId" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["subject"]>
+  export type SubjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"blockKindsJson" | "modelCategoryIdsJson" | "practiceBlockKindsJson" | "id" | "classId" | "name" | "slug" | "code" | "description" | "status" | "sortOrder" | "iconType" | "iconLibrary" | "iconName" | "iconColor" | "imagePath" | "organizationId" | "createdBy" | "updatedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["subject"]>
   export type SubjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     class?: boolean | ClassDefaultArgs<ExtArgs>
     units?: boolean | Subject$unitsArgs<ExtArgs>
@@ -13951,6 +13975,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       blockKindsJson: string | null
       modelCategoryIdsJson: string | null
+      practiceBlockKindsJson: string | null
       id: string
       classId: string
       name: string
@@ -14400,6 +14425,7 @@ export namespace Prisma {
   interface SubjectFieldRefs {
     readonly blockKindsJson: FieldRef<"Subject", 'String'>
     readonly modelCategoryIdsJson: FieldRef<"Subject", 'String'>
+    readonly practiceBlockKindsJson: FieldRef<"Subject", 'String'>
     readonly id: FieldRef<"Subject", 'String'>
     readonly classId: FieldRef<"Subject", 'String'>
     readonly name: FieldRef<"Subject", 'String'>
@@ -75211,6 +75237,7 @@ export namespace Prisma {
   export const ClassScalarFieldEnum: {
     blockKindsJson: 'blockKindsJson',
     modelCategoryIdsJson: 'modelCategoryIdsJson',
+    practiceBlockKindsJson: 'practiceBlockKindsJson',
     id: 'id',
     name: 'name',
     slug: 'slug',
@@ -75236,6 +75263,7 @@ export namespace Prisma {
   export const SubjectScalarFieldEnum: {
     blockKindsJson: 'blockKindsJson',
     modelCategoryIdsJson: 'modelCategoryIdsJson',
+    practiceBlockKindsJson: 'practiceBlockKindsJson',
     id: 'id',
     classId: 'classId',
     name: 'name',
@@ -76818,6 +76846,7 @@ export namespace Prisma {
     NOT?: ClassWhereInput | ClassWhereInput[]
     blockKindsJson?: StringNullableFilter<"Class"> | string | null
     modelCategoryIdsJson?: StringNullableFilter<"Class"> | string | null
+    practiceBlockKindsJson?: StringNullableFilter<"Class"> | string | null
     id?: StringFilter<"Class"> | string
     name?: StringFilter<"Class"> | string
     slug?: StringFilter<"Class"> | string
@@ -76847,6 +76876,7 @@ export namespace Prisma {
   export type ClassOrderByWithRelationInput = {
     blockKindsJson?: SortOrderInput | SortOrder
     modelCategoryIdsJson?: SortOrderInput | SortOrder
+    practiceBlockKindsJson?: SortOrderInput | SortOrder
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
@@ -76881,6 +76911,7 @@ export namespace Prisma {
     NOT?: ClassWhereInput | ClassWhereInput[]
     blockKindsJson?: StringNullableFilter<"Class"> | string | null
     modelCategoryIdsJson?: StringNullableFilter<"Class"> | string | null
+    practiceBlockKindsJson?: StringNullableFilter<"Class"> | string | null
     name?: StringFilter<"Class"> | string
     code?: StringFilter<"Class"> | string
     description?: StringFilter<"Class"> | string
@@ -76908,6 +76939,7 @@ export namespace Prisma {
   export type ClassOrderByWithAggregationInput = {
     blockKindsJson?: SortOrderInput | SortOrder
     modelCategoryIdsJson?: SortOrderInput | SortOrder
+    practiceBlockKindsJson?: SortOrderInput | SortOrder
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
@@ -76938,6 +76970,7 @@ export namespace Prisma {
     NOT?: ClassScalarWhereWithAggregatesInput | ClassScalarWhereWithAggregatesInput[]
     blockKindsJson?: StringNullableWithAggregatesFilter<"Class"> | string | null
     modelCategoryIdsJson?: StringNullableWithAggregatesFilter<"Class"> | string | null
+    practiceBlockKindsJson?: StringNullableWithAggregatesFilter<"Class"> | string | null
     id?: StringWithAggregatesFilter<"Class"> | string
     name?: StringWithAggregatesFilter<"Class"> | string
     slug?: StringWithAggregatesFilter<"Class"> | string
@@ -76963,6 +76996,7 @@ export namespace Prisma {
     NOT?: SubjectWhereInput | SubjectWhereInput[]
     blockKindsJson?: StringNullableFilter<"Subject"> | string | null
     modelCategoryIdsJson?: StringNullableFilter<"Subject"> | string | null
+    practiceBlockKindsJson?: StringNullableFilter<"Subject"> | string | null
     id?: StringFilter<"Subject"> | string
     classId?: StringFilter<"Subject"> | string
     name?: StringFilter<"Subject"> | string
@@ -76992,6 +77026,7 @@ export namespace Prisma {
   export type SubjectOrderByWithRelationInput = {
     blockKindsJson?: SortOrderInput | SortOrder
     modelCategoryIdsJson?: SortOrderInput | SortOrder
+    practiceBlockKindsJson?: SortOrderInput | SortOrder
     id?: SortOrder
     classId?: SortOrder
     name?: SortOrder
@@ -77026,6 +77061,7 @@ export namespace Prisma {
     NOT?: SubjectWhereInput | SubjectWhereInput[]
     blockKindsJson?: StringNullableFilter<"Subject"> | string | null
     modelCategoryIdsJson?: StringNullableFilter<"Subject"> | string | null
+    practiceBlockKindsJson?: StringNullableFilter<"Subject"> | string | null
     classId?: StringFilter<"Subject"> | string
     name?: StringFilter<"Subject"> | string
     code?: StringFilter<"Subject"> | string
@@ -77053,6 +77089,7 @@ export namespace Prisma {
   export type SubjectOrderByWithAggregationInput = {
     blockKindsJson?: SortOrderInput | SortOrder
     modelCategoryIdsJson?: SortOrderInput | SortOrder
+    practiceBlockKindsJson?: SortOrderInput | SortOrder
     id?: SortOrder
     classId?: SortOrder
     name?: SortOrder
@@ -77084,6 +77121,7 @@ export namespace Prisma {
     NOT?: SubjectScalarWhereWithAggregatesInput | SubjectScalarWhereWithAggregatesInput[]
     blockKindsJson?: StringNullableWithAggregatesFilter<"Subject"> | string | null
     modelCategoryIdsJson?: StringNullableWithAggregatesFilter<"Subject"> | string | null
+    practiceBlockKindsJson?: StringNullableWithAggregatesFilter<"Subject"> | string | null
     id?: StringWithAggregatesFilter<"Subject"> | string
     classId?: StringWithAggregatesFilter<"Subject"> | string
     name?: StringWithAggregatesFilter<"Subject"> | string
@@ -83120,6 +83158,7 @@ export namespace Prisma {
   export type ClassCreateInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -83149,6 +83188,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -83178,6 +83218,7 @@ export namespace Prisma {
   export type ClassUpdateInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83207,6 +83248,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83236,6 +83278,7 @@ export namespace Prisma {
   export type ClassCreateManyInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -83258,6 +83301,7 @@ export namespace Prisma {
   export type ClassUpdateManyMutationInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83280,6 +83324,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateManyInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83302,6 +83347,7 @@ export namespace Prisma {
   export type SubjectCreateInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -83330,6 +83376,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -83358,6 +83405,7 @@ export namespace Prisma {
   export type SubjectUpdateInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83386,6 +83434,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -83414,6 +83463,7 @@ export namespace Prisma {
   export type SubjectCreateManyInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -83437,6 +83487,7 @@ export namespace Prisma {
   export type SubjectUpdateManyMutationInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83459,6 +83510,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateManyInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -90548,6 +90600,7 @@ export namespace Prisma {
   export type ClassCountOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
@@ -90574,6 +90627,7 @@ export namespace Prisma {
   export type ClassMaxOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
@@ -90596,6 +90650,7 @@ export namespace Prisma {
   export type ClassMinOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
@@ -90653,6 +90708,7 @@ export namespace Prisma {
   export type SubjectCountOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     classId?: SortOrder
     name?: SortOrder
@@ -90680,6 +90736,7 @@ export namespace Prisma {
   export type SubjectMaxOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     classId?: SortOrder
     name?: SortOrder
@@ -90703,6 +90760,7 @@ export namespace Prisma {
   export type SubjectMinOrderByAggregateInput = {
     blockKindsJson?: SortOrder
     modelCategoryIdsJson?: SortOrder
+    practiceBlockKindsJson?: SortOrder
     id?: SortOrder
     classId?: SortOrder
     name?: SortOrder
@@ -97239,6 +97297,7 @@ export namespace Prisma {
   export type ClassCreateWithoutStudentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -97267,6 +97326,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutStudentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -97386,6 +97446,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutStudentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -97414,6 +97475,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutStudentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -97766,6 +97828,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutClassInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -97793,6 +97856,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutClassInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98122,6 +98186,7 @@ export namespace Prisma {
     NOT?: SubjectScalarWhereInput | SubjectScalarWhereInput[]
     blockKindsJson?: StringNullableFilter<"Subject"> | string | null
     modelCategoryIdsJson?: StringNullableFilter<"Subject"> | string | null
+    practiceBlockKindsJson?: StringNullableFilter<"Subject"> | string | null
     id?: StringFilter<"Subject"> | string
     classId?: StringFilter<"Subject"> | string
     name?: StringFilter<"Subject"> | string
@@ -98368,6 +98433,7 @@ export namespace Prisma {
   export type ClassCreateWithoutSubjectsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98396,6 +98462,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutSubjectsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98653,6 +98720,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutSubjectsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -98681,6 +98749,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutSubjectsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -98789,6 +98858,7 @@ export namespace Prisma {
   export type ClassCreateWithoutUnitsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98817,6 +98887,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutUnitsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98850,6 +98921,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutUnitsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -98877,6 +98949,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutUnitsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -99012,6 +99085,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutUnitsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -99040,6 +99114,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutUnitsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -99079,6 +99154,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutUnitsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -99106,6 +99182,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutUnitsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -99602,6 +99679,7 @@ export namespace Prisma {
   export type ClassCreateWithoutContentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -99630,6 +99708,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutContentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -99663,6 +99742,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutContentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -99690,6 +99770,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutContentsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -99969,6 +100050,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutContentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -99997,6 +100079,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutContentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -100036,6 +100119,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutContentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -100063,6 +100147,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutContentsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -100640,6 +100725,7 @@ export namespace Prisma {
   export type ClassCreateWithoutUnseenCompositionsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -100668,6 +100754,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutUnseenCompositionsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -100701,6 +100788,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutUnseenCompositionsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -100728,6 +100816,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutUnseenCompositionsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -100771,6 +100860,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutUnseenCompositionsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -100799,6 +100889,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutUnseenCompositionsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -100838,6 +100929,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutUnseenCompositionsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -100865,6 +100957,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutUnseenCompositionsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -108896,6 +108989,7 @@ export namespace Prisma {
   export type ClassCreateWithoutModelQuestionImportsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -108924,6 +109018,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutModelQuestionImportsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -108957,6 +109052,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutModelQuestionImportsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -108984,6 +109080,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutModelQuestionImportsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -109148,6 +109245,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutModelQuestionImportsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109176,6 +109274,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutModelQuestionImportsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109215,6 +109314,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutModelQuestionImportsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109242,6 +109342,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutModelQuestionImportsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -109408,6 +109509,7 @@ export namespace Prisma {
   export type ClassCreateWithoutModelQuestionSetsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -109436,6 +109538,7 @@ export namespace Prisma {
   export type ClassUncheckedCreateWithoutModelQuestionSetsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -109469,6 +109572,7 @@ export namespace Prisma {
   export type SubjectCreateWithoutModelQuestionSetsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -109496,6 +109600,7 @@ export namespace Prisma {
   export type SubjectUncheckedCreateWithoutModelQuestionSetsInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     classId: string
     name: string
@@ -109642,6 +109747,7 @@ export namespace Prisma {
   export type ClassUpdateWithoutModelQuestionSetsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109670,6 +109776,7 @@ export namespace Prisma {
   export type ClassUncheckedUpdateWithoutModelQuestionSetsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109709,6 +109816,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutModelQuestionSetsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -109736,6 +109844,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutModelQuestionSetsInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     classId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -110171,6 +110280,7 @@ export namespace Prisma {
   export type SubjectCreateManyClassInput = {
     blockKindsJson?: string | null
     modelCategoryIdsJson?: string | null
+    practiceBlockKindsJson?: string | null
     id?: string
     name: string
     slug: string
@@ -110296,6 +110406,7 @@ export namespace Prisma {
   export type SubjectUpdateWithoutClassInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -110323,6 +110434,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateWithoutClassInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -110350,6 +110462,7 @@ export namespace Prisma {
   export type SubjectUncheckedUpdateManyWithoutClassInput = {
     blockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     modelCategoryIdsJson?: NullableStringFieldUpdateOperationsInput | string | null
+    practiceBlockKindsJson?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string

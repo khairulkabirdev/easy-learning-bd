@@ -5,7 +5,7 @@ import { getFixedModelQuestionLayout, getFixedPassageParentKind, isFixedSecondPa
 
 import { ContentBlocksEditorClient } from "@/app/admin/content/[contentId]/ContentBlocksEditorClient";
 import { SeenCompositionTitleEditor } from "@/components/admin/SeenCompositionTitleEditor";
-import { normalizeSynonymsAntonymsAnswerType, synonymsAntonymsEntrySelect, type ContentBlockKind, type ContentRecordWithBlocks } from "@/app/admin/content/content-types";
+import { SEEN_COMPOSITION_ASSIGNMENT_KINDS, normalizeSynonymsAntonymsAnswerType, synonymsAntonymsEntrySelect, type ContentBlockKind, type ContentRecordWithBlocks } from "@/app/admin/content/content-types";
 import { requireAdmin } from "@/lib/app-auth";
 import { prisma } from "@/lib/db";
 import { SEEN_PASSAGE_ONE_REF, SEEN_PASSAGE_TWO_REF } from "@/lib/seen-composition-passages";
@@ -1231,15 +1231,7 @@ export default async function AdminContentBlocksPage({
       ? {
           label: "Seen Composition",
           slug: "seen-composition",
-          kinds: [
-            "seen-passage-one",
-            "seen-passage-two",
-            "mcq",
-            "question-answer",
-            "gap-fill-first-paper",
-            "vocabulary",
-            "synonyms-antonyms",
-          ] as ContentBlockKind[],
+          kinds: SEEN_COMPOSITION_ASSIGNMENT_KINDS.filter((kind): kind is ContentBlockKind => kind !== "unseen-composition"),
         }
       : editorMode === "matching-sentences"
         ? { label: "Matching Sentences", slug: "matching-sentences", kinds: ["column-matching"] as ContentBlockKind[] }

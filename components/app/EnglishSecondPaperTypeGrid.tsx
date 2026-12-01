@@ -1,4 +1,4 @@
-import { secondPaperSectionAssignmentKind, type BlockAssignmentKind } from "@/app/admin/content/content-types";
+import { SECOND_PAPER_PRACTICE_SECTIONS, secondPaperSectionAssignmentKind, type BlockAssignmentKind } from "@/app/admin/content/content-types";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,84 +14,21 @@ import {
   TextCursorInput,
 } from "lucide-react";
 
-const TYPES = [
-  {
-    title: "Gap Filling",
-    description: "Create inline blanks with matching answers.",
-    slug: "gap-filling",
-    icon: TextCursorInput,
-  },
-  {
-    title: "Substitution Table",
-    description: "Build sentence-part columns and valid combinations.",
-    slug: "substitution-table",
-    icon: Rows3,
-  },
-  {
-    title: "Right Form of Verb",
-    description: "Create verb blanks with matching answers.",
-    slug: "right-form-of-verb",
-    icon: SpellCheck2,
-  },
-  {
-    title: "Narration",
-    description: "Create narration questions and answers.",
-    slug: "narration",
-    icon: MessageSquareQuote,
-  },
-  {
-    title: "Changing Sentence",
-    description: "Add sentence transformations as separate items.",
-    slug: "changing-sentence",
-    icon: ListRestart,
-  },
-  {
-    title: "Punctuation and Capitalization",
-    description: "Create punctuation and capitalization practice.",
-    slug: "punctuation-and-capitalization",
-    icon: CaseUpper,
-  },
-  {
-    title: "Preposition",
-    description: "Create preposition blanks with answers.",
-    slug: "preposition",
-    icon: FilePenLine,
-  },
-  {
-    title: "Suffix and Prefix",
-    description: "Mark root words and save completed-word answers.",
-    slug: "suffix-and-prefix",
-    icon: Braces,
-  },
-  {
-    title: "Parts of Speech",
-    description: "Mark words in context and save their parts of speech.",
-    slug: "parts-of-speech",
-    icon: SpellCheck2,
-  },
-  {
-    title: "Tag Question",
-    description: "Create per-item or paragraph-based tag questions.",
-    slug: "tag-question",
-    icon: FileQuestion,
-  },
-  {
-    title: "Connector",
-    description: "Create connector blanks with matching answers.",
-    slug: "connector",
-    icon: Link2,
-  },
-] as const;
+const ICONS = { "gap-filling": TextCursorInput, "substitution-table": Rows3, "right-form-of-verb": SpellCheck2, narration: MessageSquareQuote, "changing-sentence": ListRestart, "punctuation-and-capitalization": CaseUpper, preposition: FilePenLine, "suffix-and-prefix": Braces, "parts-of-speech": SpellCheck2, "tag-question": FileQuestion, connector: Link2 };
+const TYPES = SECOND_PAPER_PRACTICE_SECTIONS.map(section => ({ ...section, icon: ICONS[section.slug] }));
 
 export function EnglishSecondPaperTypeGrid({
   classId,
   subjectId,
   assignedKinds,
+  hrefBase,
 }: {
-  classId: string;
+  classId?: string;
   subjectId: string;
   assignedKinds?: BlockAssignmentKind[] | null;
+  hrefBase?: string;
 }) {
+  const baseHref = hrefBase ?? `/admin/content/class/${classId}/subject/${subjectId}`;
   const enabled = TYPES.filter(item => assignedKinds == null || assignedKinds.some(kind => kind === secondPaperSectionAssignmentKind(item.slug)));
   const disabled = TYPES.filter(item => !enabled.includes(item));
   return (
@@ -103,7 +40,7 @@ export function EnglishSecondPaperTypeGrid({
         return (
           <Link
             key={item.slug}
-            href={`/admin/content/class/${classId}/subject/${subjectId}/${item.slug}`}
+            href={`${baseHref}/${item.slug}`}
             className="group flex min-h-32 flex-col justify-between rounded-2xl border border-border bg-background p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 dark:hover:border-primary/50 dark:hover:shadow-primary/20"
           >
             <div className="flex items-start gap-3">
@@ -125,7 +62,7 @@ export function EnglishSecondPaperTypeGrid({
     {disabled.length > 0 ? <details className="rounded-lg border p-4 text-sm">
       <summary className="cursor-pointer font-medium">Unassigned sections ({disabled.length}) — existing content</summary>
       <p className="mt-2 text-muted-foreground">Existing records remain accessible for editing. New blocks require assignment.</p>
-      <div className="mt-3 flex flex-wrap gap-3">{disabled.map(item => <Link key={item.slug} className="text-primary underline underline-offset-4" href={`/admin/content/class/${classId}/subject/${subjectId}/${item.slug}`}>{item.title}</Link>)}</div>
+      <div className="mt-3 flex flex-wrap gap-3">{disabled.map(item => <Link key={item.slug} className="text-primary underline underline-offset-4" href={`${baseHref}/${item.slug}`}>{item.title}</Link>)}</div>
     </details> : null}
     </div>
   );

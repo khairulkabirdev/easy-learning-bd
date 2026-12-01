@@ -1,6 +1,8 @@
 "use server";
 
-import { assertBlockAssigned, getAssignedModelQuestionPolicy } from "@/lib/admin/block-assignments";
+import { SEEN_COMPOSITION_ASSIGNMENT_KINDS } from "@/app/admin/content/content-types";
+
+import { assertBlockAssigned, getAssignedBlockKinds, getAssignedModelQuestionPolicy } from "@/lib/admin/block-assignments";
 import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -577,6 +579,10 @@ export async function saveContent(input: unknown) {
     if (!subject || !isEnglishFirstPaperSubject(subject)) {
       throw new Error("Multiple content records are enabled here only for English First Paper Seen Composition.");
     }
+    if (!parsed.id) {
+      const assigned = await getAssignedBlockKinds(user.organizationId, parsed.classId, parsed.subjectId);
+      if (assigned !== null && !SEEN_COMPOSITION_ASSIGNMENT_KINDS.some(kind => assigned.includes(kind))) throw new Error("Seen Composition is not assigned in Block Manager → Practice.");
+    }
   } else {
     await assertUniqueContentPath({ ...parsed, organizationId: user.organizationId });
   }
@@ -866,7 +872,6 @@ export async function createContentBlock(input: unknown) {
   const parsed = createBlockSchema.parse(input);
 
   const content = await getOwnedContent(parsed.contentId, user.organizationId);
-  await assertBlockAssigned(user.organizationId, content.classId, content.subjectId, parsed.kind);
   // A model-question Content record carries the set's optional Board / Year.
   // Regular curriculum blocks continue to use their existing defaults.
   const modelQuestionSet = await prisma.modelQuestionSet.findFirst({
@@ -880,6 +885,8 @@ export async function createContentBlock(input: unknown) {
   if (modelQuestionSet) {
     const policy = await getAssignedModelQuestionPolicy(user.organizationId, content.classId, content.subjectId);
     if (!policy.kinds.includes(parsed.kind)) throw new Error("This question type is unavailable in the assigned model-question categories. Open Block Manager to change assignments.");
+  } else {
+    await assertBlockAssigned(user.organizationId, content.classId, content.subjectId, parsed.kind);
   }
   const fixedLayout = modelQuestionSet
     ? getFixedModelQuestionLayout(modelQuestionSet.class.name, modelQuestionSet.subject)
